@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Atv - Tiago</title>
+<link>https://your-website-url.example.com/</link>
+<atom:link href="https://your-website-url.example.com/index.xml" rel="self" type="application/rss+xml"/>
+<description>A blog built with Quarto</description>
+<generator>quarto-1.8.26</generator>
+<lastBuildDate>Sun, 23 Nov 2025 03:00:00 GMT</lastBuildDate>
+<item>
+  <title>Post With Code</title>
+  <dc:creator>Harlow Malloc</dc:creator>
+  <link>https://your-website-url.example.com/posts/post-with-code/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is a post with executable code.</p>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <category>code</category>
+  <category>analysis</category>
+  <guid>https://your-website-url.example.com/posts/post-with-code/</guid>
+  <pubDate>Sun, 23 Nov 2025 03:00:00 GMT</pubDate>
+  <media:content url="https://your-website-url.example.com/posts/post-with-code/image.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title></title>
+  <link>https://your-website-url.example.com/posts/Cotaçãododolar/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>{python} #| echo: false</p>
+<p>import requests import pandas as pd from datetime import datetime import calendar import plotly.express as px</p>
+<section id="section" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="definir-o-mês-e-ano" class="level1">
+<h1>1) Definir o mês e ano</h1>
+</section>
+<section id="section-1" class="level1">
+<h1>==========================</h1>
+<p>mmyyyy = “022019” # coloque o seu aqui: MMYYYY</p>
+</section>
+<section id="section-2" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="descobrir-primeiro-e-último-dia-do-mês" class="level1">
+<h1>2) Descobrir primeiro e último dia do mês</h1>
+</section>
+<section id="section-3" class="level1">
+<h1>==========================</h1>
+<p>primeiro_dia = datetime.strptime(mmyyyy, “%m%Y”) ultimo_dia = primeiro_dia.replace(day = calendar.monthrange(primeiro_dia.year, primeiro_dia.month)[1])</p>
+</section>
+<section id="section-4" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="montar-a-url-da-api" class="level1">
+<h1>3) Montar a URL da API</h1>
+</section>
+<section id="section-5" class="level1">
+<h1>==========================</h1>
+<p>url = ( “https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/” f”CotacaoDolarPeriodo(dataInicial=<span class="citation" data-cites="ini">@ini</span>,dataFinalCotacao=<span class="citation" data-cites="fim">@fim</span>)?” f”<span class="citation" data-cites="ini">@ini</span>=‘{primeiro_dia.strftime(’%m-%d-%Y’)}‘&amp;” f”<span class="citation" data-cites="fim">@fim</span>=’{ultimo_dia.strftime(‘%m-%d-%Y’)}’&amp;” “$format=json” )</p>
+</section>
+<section id="section-6" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="consultar-a-api" class="level1">
+<h1>4) Consultar a API</h1>
+</section>
+<section id="section-7" class="level1">
+<h1>==========================</h1>
+<p>resposta = requests.get(url).json() df = pd.DataFrame(resposta[“value”])</p>
+</section>
+<section id="section-8" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="organizar-datas" class="level1">
+<h1>5) Organizar datas</h1>
+</section>
+<section id="section-9" class="level1">
+<h1>==========================</h1>
+<p>df[“dataHoraCotacao”] = pd.to_datetime(df[“dataHoraCotacao”]) df = df.sort_values(“dataHoraCotacao”)</p>
+</section>
+<section id="section-10" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="preencher-dias-sem-cotação" class="level1">
+<h1>6) Preencher dias sem cotação</h1>
+</section>
+<section id="section-11" class="level1">
+<h1>==========================</h1>
+<p>df = df.set_index(“dataHoraCotacao”) df = df.resample(“D”).ffill()</p>
+<p>df = df.reset_index()</p>
+</section>
+<section id="section-12" class="level1">
+<h1>==========================</h1>
+</section>
+<section id="plotar-o-gráfico" class="level1">
+<h1>7) Plotar o gráfico</h1>
+</section>
+<section id="section-13" class="level1">
+<h1>==========================</h1>
+<p>fig = px.line( df, x=“dataHoraCotacao”, y=“cotacaoCompra”, title=f”Cotação do Dólar - {mmyyyy[:2]}/{mmyyyy[2:]}” )</p>
+<p>fig.show()</p>
+</section>
+<section id="cotação-do-dólar---fevereiro2019" class="level1">
+<h1>Cotação do Dólar - Fevereiro/2019</h1>
+<p>Aqui está o gráfico do dólar do mês:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/Cotaçãododolar/grafico_dolar_fev2019.png.jpeg" class="img-fluid figure-img"></p>
+<figcaption>Gráfico do dólar</figcaption>
+</figure>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/Cotaçãododolar/</guid>
+  <pubDate>Wed, 26 Nov 2025 01:18:50 GMT</pubDate>
+</item>
+<item>
+  <title></title>
+  <link>https://your-website-url.example.com/posts/MonitoramentoFrotadeÔnibus/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>import requests import folium</p>
+<section id="coloque-seu-token-aqui" class="level1">
+<h1>COLOQUE SEU TOKEN AQUI</h1>
+<p>TOKEN = “08e405b1025d16c3a35dd1d975eada3534c75199f475de518f02d090e5451764”</p>
+</section>
+<section id="linha-escolhida" class="level1">
+<h1>Linha escolhida</h1>
+<p>linha = “2032-10”</p>
+</section>
+<section id="urls-da-api-do-olhovivo" class="level1">
+<h1>URLs da API do OlhoVivo</h1>
+<p>URL_LOGIN = “http://api.olhovivo.sptrans.com.br/v2.1/Login/Autenticar?token=” URL_PARADAS = “http://api.olhovivo.sptrans.com.br/v2.1/Parada/BuscarParadasPorLinha?codigoLinha=” URL_POS = “http://api.olhovivo.sptrans.com.br/v2.1/Posicao?codigoLinha=”</p>
+</section>
+<section id="autenticação" class="level1">
+<h1>Autenticação</h1>
+<p>sess = requests.Session() sess.post(URL_LOGIN + TOKEN)</p>
+</section>
+<section id="buscar-paradas-da-linha" class="level1">
+<h1>Buscar paradas da linha</h1>
+<p>resp_paradas = sess.get(URL_PARADAS + linha) paradas = resp_paradas.json()</p>
+</section>
+<section id="buscar-posição-real-dos-ônibus" class="level1">
+<h1>Buscar posição REAL dos ônibus</h1>
+<p>resp_pos = sess.get(URL_POS + linha) posicoes = resp_pos.json()[“vs”] # lista de ônibus</p>
+</section>
+<section id="criar-mapa-centrado-na-primeira-parada" class="level1">
+<h1>Criar mapa centrado na primeira parada</h1>
+<p>lat0 = paradas[0][“py”] lon0 = paradas[0][“px”]</p>
+<p>mapa = folium.Map(location=[lat0, lon0], zoom_start=13)</p>
+</section>
+<section id="colocar-paradas-cor-azul" class="level1">
+<h1>Colocar PARADAS (cor azul)</h1>
+<p>for p in paradas: folium.Marker( [p[“py”], p[“px”]], popup=f”Parada: {p[‘np’]}“, icon=folium.Icon(color=”blue”) ).add_to(mapa)</p>
+</section>
+<section id="colocar-ônibus-em-tempo-real-cor-vermelha" class="level1">
+<h1>Colocar ônibus em TEMPO REAL (cor vermelha)</h1>
+<p>for bus in posicoes: folium.Marker( [bus[“py”], bus[“px”]], popup=f”Ônibus prefixo: {bus[‘p’]}“, icon=folium.Icon(color=”red”) ).add_to(mapa)</p>
+</section>
+<section id="salvar-mapa" class="level1">
+<h1>Salvar mapa</h1>
+<p>mapa.save(“mapa_2032.html”)</p>
+<p>print(“Mapa gerado com sucesso! Arquivo: mapa_2032.html”)</p>
+</section>
+<section id="mapa-pronto-para-uso" class="level1">
+<h1>Mapa Pronto para uso!</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/MonitoramentoFrotadeÔnibus/mapa_onibus.jpg.jpeg" class="img-fluid figure-img"></p>
+<figcaption>Mapa de ônibus</figcaption>
+</figure>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/MonitoramentoFrotadeÔnibus/</guid>
+  <pubDate>Wed, 26 Nov 2025 01:18:50 GMT</pubDate>
+</item>
+<item>
+  <title></title>
+  <link>https://your-website-url.example.com/posts/RegressãoLinear/</link>
+  <description><![CDATA[ 
+
+
+
+
+<section id="passo-0-instalar-bibliotecas-necessárias" class="level1">
+<h1>Passo 0: instalar bibliotecas necessárias</h1>
+<p>!pip install plotly kaleido –quiet</p>
+</section>
+<section id="passo-1-importar-bibliotecas" class="level1">
+<h1>Passo 1: importar bibliotecas</h1>
+<p>import numpy as np import plotly.graph_objects as go from google.colab import files</p>
+</section>
+<section id="passo-2-upload-dos-arquivos-x.txt-e-y.txt" class="level1">
+<h1>Passo 2: upload dos arquivos X.txt e y.txt</h1>
+<p>print(“Selecione os arquivos X.txt e y.txt”) uploaded = files.upload() # abrirá janela para enviar os arquivos</p>
+</section>
+<section id="carregar-os-dados" class="level1">
+<h1>Carregar os dados</h1>
+<p>X = np.loadtxt(“X.txt”) # anos de estudo y = np.loadtxt(“y.txt”) # salários</p>
+</section>
+<section id="conferir-os-dados" class="level1">
+<h1>Conferir os dados</h1>
+<p>print(“Primeiros valores de X:”, X[:5]) print(“Primeiros valores de y:”, y[:5])</p>
+</section>
+<section id="passo-3-criar-matriz-para-regressão-linear-coluna-de-1s-para-intercepto" class="level1">
+<h1>Passo 3: criar matriz para regressão linear (coluna de 1s para intercepto)</h1>
+<p>X_matr = np.column_stack((np.ones(len(X)), X)) print(“linhas da matriz X:”, X_matr[:5])</p>
+</section>
+<section id="passo-4-calcular-os-coeficientes-usando-a-fórmula-matricial" class="level1">
+<h1>Passo 4: calcular os coeficientes usando a fórmula matricial</h1>
+<p>beta = np.linalg.inv(X_matr.T @ X_matr) @ X_matr.T @ y a, b = beta print(“(a):”, a) print(“Coeficiente angular (b):”, b)</p>
+</section>
+<section id="passo-5-criar-o-gráfico-com-plotly" class="level1">
+<h1>Passo 5: criar o gráfico com Plotly</h1>
+<p>fig = go.Figure()</p>
+</section>
+<section id="pontos-originais" class="level1">
+<h1>Pontos originais</h1>
+<p>fig.add_trace(go.Scatter( x=X, y=y, mode=‘markers’, name=‘Dados’ ))</p>
+</section>
+<section id="linha-da-regressão" class="level1">
+<h1>Linha da regressão</h1>
+<p>fig.add_trace(go.Scatter( x=X, y=a + b*X, mode=‘lines’, name=‘Regressão Linear’, line=dict(color=‘red’, width=3) ))</p>
+</section>
+<section id="adicionar-a-equação-da-reta-como-anotação-no-gráfico" class="level1">
+<h1>Adicionar a equação da reta como anotação no gráfico</h1>
+<p>equacao = f”y = {a:.2f} + {b:.2f}·X” fig.add_annotation( x=max(X), # posição no eixo x y=max(a + b*X), # posição no eixo y text=equacao, showarrow=False, font=dict(size=14, color=“black”), bgcolor=“rgba(255,255,255,0.7)” )</p>
+</section>
+<section id="layout-do-gráfico" class="level1">
+<h1>Layout do gráfico</h1>
+<p>fig.update_layout( title=‘Regressão Linear: Anos de Estudo vs Salário’, xaxis_title=‘Anos de Estudo’, yaxis_title=‘Salário’, template=‘plotly_white’ )</p>
+</section>
+<section id="exibir-o-gráfico" class="level1">
+<h1>Exibir o gráfico</h1>
+<p>fig.show()</p>
+</section>
+<section id="passo-6-salvar-o-gráfico-como-imagem-png" class="level1">
+<h1>Passo 6: salvar o gráfico como imagem PNG</h1>
+<p>fig.write_image(“regressao_linear.png”) print(“Gráfico salvo como regressao_linear.png”)</p>
+<p>#qui está o gráfico do dólar do mês:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://your-website-url.example.com/posts/RegressãoLinear/Gráfico Estudo Vs. Salário.jpeg" class="img-fluid figure-img"></p>
+<figcaption>Gráfico Anos EstudoVs.Salário</figcaption>
+</figure>
+</div>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/RegressãoLinear/</guid>
+  <pubDate>Wed, 26 Nov 2025 01:18:50 GMT</pubDate>
+</item>
+<item>
+  <title>Bem-vindo ao Meu Blog</title>
+  <link>https://your-website-url.example.com/posts/welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="bem-vindo" class="level1">
+<h1>Bem-vindo!</h1>
+<p>Aqui você encontra minhas três postagens:</p>
+<ul>
+<li><a href="atividade1.qmd">Post 1</a></li>
+<li><a href="atividade2.qmd">Post 2</a></li>
+<li><a href="atividade3.qmd">Post 3</a></li>
+</ul>
+<p>Espero que goste do conteúdo!</p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://your-website-url.example.com/posts/welcome/</guid>
+  <pubDate>Wed, 26 Nov 2025 01:18:50 GMT</pubDate>
+</item>
+</channel>
+</rss>

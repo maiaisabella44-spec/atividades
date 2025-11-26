@@ -1,0 +1,156 @@
+[
+  {
+    "objectID": "posts/welcome/index.html",
+    "href": "posts/welcome/index.html",
+    "title": "Bem-vindo ao Meu Blog",
+    "section": "",
+    "text": "Bem-vindo!\nAqui você encontra minhas três postagens:\n\nPost 1\nPost 2\nPost 3\n\nEspero que goste do conteúdo!"
+  },
+  {
+    "objectID": "posts/post-with-code/index.html",
+    "href": "posts/post-with-code/index.html",
+    "title": "Post With Code",
+    "section": "",
+    "text": "This is a post with executable code."
+  },
+  {
+    "objectID": "posts/Cotaçãododolar/index.html",
+    "href": "posts/Cotaçãododolar/index.html",
+    "title": "==========================",
+    "section": "",
+    "text": "{python} #| echo: false\nimport requests import pandas as pd from datetime import datetime import calendar import plotly.express as px\n\n==========================\n\n\n1) Definir o mês e ano\n\n\n==========================\nmmyyyy = “022019” # coloque o seu aqui: MMYYYY\n\n\n==========================\n\n\n2) Descobrir primeiro e último dia do mês\n\n\n==========================\nprimeiro_dia = datetime.strptime(mmyyyy, “%m%Y”) ultimo_dia = primeiro_dia.replace(day = calendar.monthrange(primeiro_dia.year, primeiro_dia.month)[1])\n\n\n==========================\n\n\n3) Montar a URL da API\n\n\n==========================\nurl = ( “https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/” f”CotacaoDolarPeriodo(dataInicial=@ini,dataFinalCotacao=@fim)?” f”@ini=‘{primeiro_dia.strftime(’%m-%d-%Y’)}‘&” f”@fim=’{ultimo_dia.strftime(‘%m-%d-%Y’)}’&” “$format=json” )\n\n\n==========================\n\n\n4) Consultar a API\n\n\n==========================\nresposta = requests.get(url).json() df = pd.DataFrame(resposta[“value”])\n\n\n==========================\n\n\n5) Organizar datas\n\n\n==========================\ndf[“dataHoraCotacao”] = pd.to_datetime(df[“dataHoraCotacao”]) df = df.sort_values(“dataHoraCotacao”)\n\n\n==========================\n\n\n6) Preencher dias sem cotação\n\n\n==========================\ndf = df.set_index(“dataHoraCotacao”) df = df.resample(“D”).ffill()\ndf = df.reset_index()\n\n\n==========================\n\n\n7) Plotar o gráfico\n\n\n==========================\nfig = px.line( df, x=“dataHoraCotacao”, y=“cotacaoCompra”, title=f”Cotação do Dólar - {mmyyyy[:2]}/{mmyyyy[2:]}” )\nfig.show()\n\n\nCotação do Dólar - Fevereiro/2019\nAqui está o gráfico do dólar do mês:\n\n\n\nGráfico do dólar"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "ATIVIDADES DE PROGRAMAÇÃO👩‍💻",
+    "section": "",
+    "text": "Bem-vindo ao Meu Blog\nAqui você encontra minhas três postagens:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n==========================\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCOLOQUE SEU TOKEN AQUI\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBem-vindo ao Meu Blog\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRegressão Linear: Anos de Estudo vs Salário\n\n\n\n\n\n\n\n\nNov 25, 2025\n\n\n\n\n\n\n\n\n\n\n\n\nPost With Code\n\n\n\n\n\n\n\n\nNov 23, 2025\n\n\nHarlow Malloc\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/MonitoramentoFrotadeÔnibus/index.html",
+    "href": "posts/MonitoramentoFrotadeÔnibus/index.html",
+    "title": "COLOQUE SEU TOKEN AQUI",
+    "section": "",
+    "text": "import requests import folium\n\nCOLOQUE SEU TOKEN AQUI\nTOKEN = “08e405b1025d16c3a35dd1d975eada3534c75199f475de518f02d090e5451764”\n\n\nLinha escolhida\nlinha = “2032-10”\n\n\nURLs da API do OlhoVivo\nURL_LOGIN = “http://api.olhovivo.sptrans.com.br/v2.1/Login/Autenticar?token=” URL_PARADAS = “http://api.olhovivo.sptrans.com.br/v2.1/Parada/BuscarParadasPorLinha?codigoLinha=” URL_POS = “http://api.olhovivo.sptrans.com.br/v2.1/Posicao?codigoLinha=”\n\n\nAutenticação\nsess = requests.Session() sess.post(URL_LOGIN + TOKEN)\n\n\nBuscar paradas da linha\nresp_paradas = sess.get(URL_PARADAS + linha) paradas = resp_paradas.json()\n\n\nBuscar posição REAL dos ônibus\nresp_pos = sess.get(URL_POS + linha) posicoes = resp_pos.json()[“vs”] # lista de ônibus\n\n\nCriar mapa centrado na primeira parada\nlat0 = paradas[0][“py”] lon0 = paradas[0][“px”]\nmapa = folium.Map(location=[lat0, lon0], zoom_start=13)\n\n\nColocar PARADAS (cor azul)\nfor p in paradas: folium.Marker( [p[“py”], p[“px”]], popup=f”Parada: {p[‘np’]}“, icon=folium.Icon(color=”blue”) ).add_to(mapa)\n\n\nColocar ônibus em TEMPO REAL (cor vermelha)\nfor bus in posicoes: folium.Marker( [bus[“py”], bus[“px”]], popup=f”Ônibus prefixo: {bus[‘p’]}“, icon=folium.Icon(color=”red”) ).add_to(mapa)\n\n\nSalvar mapa\nmapa.save(“mapa_2032.html”)\nprint(“Mapa gerado com sucesso! Arquivo: mapa_2032.html”)\n\n\nMapa Pronto para uso!\n\n\n\nMapa de ônibus"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html",
+    "href": "posts/RegressãoLinear/index.html",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "",
+    "text": "!pip install plotly kaleido –quiet"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-1-instalar-bibliotecas-necessárias",
+    "href": "posts/RegressãoLinear/index.html#passo-1-instalar-bibliotecas-necessárias",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "",
+    "text": "!pip install plotly kaleido –quiet"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-2-importar-bibliotecas",
+    "href": "posts/RegressãoLinear/index.html#passo-2-importar-bibliotecas",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 2: importar bibliotecas",
+    "text": "Passo 2: importar bibliotecas\nimport numpy as np import plotly.graph_objects as go from google.colab import files"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-3-upload-dos-arquivos-x.txt-e-y.txt",
+    "href": "posts/RegressãoLinear/index.html#passo-3-upload-dos-arquivos-x.txt-e-y.txt",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 3: upload dos arquivos X.txt e y.txt",
+    "text": "Passo 3: upload dos arquivos X.txt e y.txt\nprint(“Selecione os arquivos X.txt e y.txt”) uploaded = files.upload() # abrirá janela para enviar os arquivos"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#carregar-os-dados",
+    "href": "posts/RegressãoLinear/index.html#carregar-os-dados",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Carregar os dados",
+    "text": "Carregar os dados\nX = np.loadtxt(“X.txt”) # anos de estudo y = np.loadtxt(“y.txt”) # salários"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#conferir-os-dados",
+    "href": "posts/RegressãoLinear/index.html#conferir-os-dados",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Conferir os dados",
+    "text": "Conferir os dados\nprint(“Primeiros valores de X:”, X[:5]) print(“Primeiros valores de y:”, y[:5])"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-4-criar-matriz-para-regressão-linear-coluna-de-1s-para-intercepto",
+    "href": "posts/RegressãoLinear/index.html#passo-4-criar-matriz-para-regressão-linear-coluna-de-1s-para-intercepto",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 4: criar matriz para regressão linear (coluna de 1s para intercepto)",
+    "text": "Passo 4: criar matriz para regressão linear (coluna de 1s para intercepto)\nX_matr = np.column_stack((np.ones(len(X)), X)) print(“linhas da matriz X:”, X_matr[:5])"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-5-calcular-os-coeficientes-usando-a-fórmula-matricial",
+    "href": "posts/RegressãoLinear/index.html#passo-5-calcular-os-coeficientes-usando-a-fórmula-matricial",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 5: calcular os coeficientes usando a fórmula matricial",
+    "text": "Passo 5: calcular os coeficientes usando a fórmula matricial\nbeta = np.linalg.inv(X_matr.T @ X_matr) @ X_matr.T @ y a, b = beta print(“(a):”, a) print(“Coeficiente angular (b):”, b)"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-6-criar-o-gráfico-com-plotly",
+    "href": "posts/RegressãoLinear/index.html#passo-6-criar-o-gráfico-com-plotly",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 6: criar o gráfico com Plotly",
+    "text": "Passo 6: criar o gráfico com Plotly\nfig = go.Figure()"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#pontos-originais",
+    "href": "posts/RegressãoLinear/index.html#pontos-originais",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Pontos originais",
+    "text": "Pontos originais\nfig.add_trace(go.Scatter( x=X, y=y, mode=‘markers’, name=‘Dados’ ))"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#linha-da-regressão",
+    "href": "posts/RegressãoLinear/index.html#linha-da-regressão",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Linha da regressão",
+    "text": "Linha da regressão\nfig.add_trace(go.Scatter( x=X, y=a + b*X, mode=‘lines’, name=‘Regressão Linear’, line=dict(color=‘red’, width=3) ))"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#adicionar-a-equação-da-reta-como-anotação-no-gráfico",
+    "href": "posts/RegressãoLinear/index.html#adicionar-a-equação-da-reta-como-anotação-no-gráfico",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Adicionar a equação da reta como anotação no gráfico",
+    "text": "Adicionar a equação da reta como anotação no gráfico\nequacao = f”y = {a:.2f} + {b:.2f}·X” fig.add_annotation( x=max(X), # posição no eixo x y=max(a + b*X), # posição no eixo y text=equacao, showarrow=False, font=dict(size=14, color=“black”), bgcolor=“rgba(255,255,255,0.7)” )"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#layout-do-gráfico",
+    "href": "posts/RegressãoLinear/index.html#layout-do-gráfico",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Layout do gráfico",
+    "text": "Layout do gráfico\nfig.update_layout( title=‘Regressão Linear: Anos de Estudo vs Salário’, xaxis_title=‘Anos de Estudo’, yaxis_title=‘Salário’, template=‘plotly_white’ )"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#exibir-o-gráfico",
+    "href": "posts/RegressãoLinear/index.html#exibir-o-gráfico",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Exibir o gráfico",
+    "text": "Exibir o gráfico\nfig.show()"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#passo-7-salvar-o-gráfico-como-imagem-png",
+    "href": "posts/RegressãoLinear/index.html#passo-7-salvar-o-gráfico-como-imagem-png",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Passo 7: salvar o gráfico como imagem PNG",
+    "text": "Passo 7: salvar o gráfico como imagem PNG\nfig.write_image(“regressao_linear.png”) print(“Gráfico salvo como regressao_linear.png”)"
+  },
+  {
+    "objectID": "posts/RegressãoLinear/index.html#aqui-está-o-gráfico-do-dólar-do-mês",
+    "href": "posts/RegressãoLinear/index.html#aqui-está-o-gráfico-do-dólar-do-mês",
+    "title": "Regressão Linear: Anos de Estudo vs Salário",
+    "section": "Aqui está o gráfico do dólar do mês:",
+    "text": "Aqui está o gráfico do dólar do mês:\n\n\n\nGráfico Anos EstudoVs.Salário"
+  }
+]

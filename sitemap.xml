@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://your-website-url.example.com/posts/welcome/index.html</loc>
+    <lastmod>2025-11-25T03:33:48.610Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/post-with-code/index.html</loc>
+    <lastmod>2025-11-24T00:48:16.536Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/Cotaçãododolar/index.html</loc>
+    <lastmod>2025-11-25T02:36:53.994Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/about.html</loc>
+    <lastmod>2025-11-24T00:48:16.540Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/index.html</loc>
+    <lastmod>2025-11-26T02:13:56.414Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/MonitoramentoFrotadeÔnibus/index.html</loc>
+    <lastmod>2025-11-25T02:59:36.710Z</lastmod>
+  </url>
+  <url>
+    <loc>https://your-website-url.example.com/posts/RegressãoLinear/index.html</loc>
+    <lastmod>2025-11-26T02:13:24.688Z</lastmod>
+  </url>
+</urlset>
